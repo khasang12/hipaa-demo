@@ -10,6 +10,7 @@ Using an AI coding agent? Point it at `AGENTS.md` (Claude Code loads it through 
 
 - Docker Desktop (macOS, Apple Silicon) or Docker Engine with Compose v2 (Linux)
 - `make`, `bash`, `curl`, `jq`, `openssl`
+- Optional, for typing TOTP codes by hand (D3 browser login): `oathtool`. On macOS install it with `brew install oath-toolkit`; on Debian/Ubuntu use `sudo apt install oathtool`.
 - Free ports on 127.0.0.1: 8080, 8443, 8081
 
 ## Get the keys
@@ -60,6 +61,7 @@ After `make demo-d3`, show the same control in a browser:
 3. **Before mode:** the account page opens right away, showing "Lan Tran" and the username `rec.lan`. The password alone was enough.
 4. **After mode:** Keycloak asks for a one-time code. Generate one and enter it:
    ```bash
+   brew install oath-toolkit   # once, if `oathtool` is not found (macOS)
    oathtool --totp "$(printf %s demo-otp-rec-lan-2026 | xxd -p)"
    # no oathtool? use the demo helper (computes the code in the api container):
    bash -c '. demo/lib.sh; totp rec.lan'

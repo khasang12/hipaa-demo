@@ -17,7 +17,7 @@ The presenter (TV4) runs it live in about 7 minutes and captures evidence into `
 2. `make up-after`. This rebuilds from empty volumes and seeds the data (about 30 s once images are cached; the first build pulls images).
 3. `make summary` should print `7/7 PASS`. `make test` should print 3 `ok` lines.
 
-Prerequisites: Docker with Compose v2, `make`, `bash`, `curl`, `jq`, `openssl`. Ports 8080, 8443 and 8081 must be free on 127.0.0.1.
+Prerequisites: Docker with Compose v2, `make`, `bash`, `curl`, `jq`, `openssl`. `oathtool` is optional, for typing TOTP codes by hand. If it is missing, ask the user to run `brew install oath-toolkit` on macOS (it needs their approval), or use `bash -c '. demo/lib.sh; totp rec.lan'`. Ports 8080, 8443 and 8081 must be free on 127.0.0.1.
 
 ## Commands
 
