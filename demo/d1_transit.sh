@@ -7,7 +7,9 @@ CAP=evidence/d1_capture_$MODE.txt
 mkdir -p evidence
 
 say "tcpdump on the internal network (nginx->api :8000, api->db :5432)"
-docker compose exec -T sniffer timeout 6 tcpdump -l -i any -A -s0 'tcp port 8000 or tcp port 5432' >"$CAP" 2>/dev/null &
+# The sniffed bearer token is redacted so evidence files are safe to commit; the header itself still shows in clear.
+docker compose exec -T sniffer timeout 6 tcpdump -l -i any -A -s0 'tcp port 8000 or tcp port 5432' 2>/dev/null |
+  LC_ALL=C sed -E 's/(Bearer )[A-Za-z0-9._-]+/\1<redacted-jwt>/g' >"$CAP" &
 sleep 2
 say "Doctor opens patient record and notes via $API"
 api "$T" "$API/patients/$PID" >/dev/null

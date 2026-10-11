@@ -5,7 +5,7 @@
 
 [1m> Doctor opens patient record and notes via http://localhost:8080[0m
 
-[1m> Capture (220 lines, saved to evidence/d1_capture_before.txt). Readable PHI:[0m
+[1m> Capture (212 lines, saved to evidence/d1_capture_before.txt). Readable PHI:[0m
 0-000000000001....SYN-0001....Tran Thi Demo...
 "mrn":"SYN-0001","full_name":"Tran Thi Demo","dob":"1985-03-14","phone":"+84-10-433 2181","em
 ...............diagnosis...@...............note...@...............cre
