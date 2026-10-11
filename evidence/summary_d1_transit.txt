@@ -5,7 +5,7 @@
 
 [1m> Doctor opens patient record and notes via https://localhost:8443[0m
 
-[1m> Capture (377 lines, saved to evidence/d1_capture_after.txt). Readable PHI:[0m
+[1m> Capture (367 lines, saved to evidence/d1_capture_after.txt). Readable PHI:[0m
 [2m(none - payload is TLS records only)[0m
 
 [1m> Plain HTTP on :8080 is redirected[0m

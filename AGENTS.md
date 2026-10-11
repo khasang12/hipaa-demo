@@ -52,6 +52,7 @@ Shared demo helpers are in `demo/lib.sh`: `token USER`, `totp USER`, `api TOKEN 
 - **Both modes share one codebase and one seed.** Mode differences belong in `compose.<mode>.yml` or behind `app.AFTER`, never in a fork of the code.
 - **Switching mode wipes the DB.** The PHI columns are `text`/`date` in before mode and `bytea` in after mode (`db/init/01_schema.sql` reads `PHI_TEXT`/`PHI_DATE`).
 - **Never regenerate `secrets/master.key` on a stack that has data.** Old ciphertext becomes unreadable. `gen-keys.sh` already refuses to overwrite it.
+- **Every realm user needs `default-roles-mediconnect` in `realmRoles`.** Listing roles explicitly skips Keycloak's defaults. Without them, the browser account page spins forever, because its API returns 401.
 - **The demo password and TOTP seeds are committed on purpose.** They live in `keycloak/realm-*.json` and `demo/lib.sh`. Real secrets do not.
 - **Keep the scripts compatible with macOS bash 3.2.** No associative arrays, no `mapfile`.
 - **The sniffer uses `network_mode: service:api`.** If you recreate `api`, recreate `sniffer` with it (`docker compose up -d api sniffer`).

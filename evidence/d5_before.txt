@@ -7,7 +7,7 @@ HTTP 200
 [1m> rec.lan tries to read patient notes[0m
 HTTP 200
 
-[1m> admin.hoa: who accessed patient 00000000-0000-4000-8000-000000000001 since 2026-10-11T14:43:29Z?[0m
+[1m> admin.hoa: who accessed patient 00000000-0000-4000-8000-000000000001 since 2026-10-11T15:05:25Z?[0m
 AT  ACTOR  ROLE  ACTION  RESULT  IP
 rows=0 denied=0
 

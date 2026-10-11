@@ -57,7 +57,7 @@ After `make demo-d3`, show the same control in a browser:
 
 1. Open http://localhost:8081/realms/mediconnect/account in a private window.
 2. Sign in as `rec.lan` with `Summer2026!`.
-3. **Before mode:** the account page opens right away. The password alone was enough.
+3. **Before mode:** the account page opens right away, showing "Lan Tran" and the username `rec.lan`. The password alone was enough.
 4. **After mode:** Keycloak asks for a one-time code. Generate one and enter it:
    ```bash
    oathtool --totp "$(printf %s demo-otp-rec-lan-2026 | xxd -p)"

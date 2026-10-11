@@ -5,10 +5,10 @@
 {"error":"invalid_grant","error_description":"Invalid user credentials","access_token":null}
 
 [1m> Real user adds the TOTP code from the authenticator app[0m
-totp=842700
+totp=882074
 {"error":null,"error_description":null,"access_token":"eyJhbGciOiJSUzI1NiIs..."}
 
 [1m> Keycloak login events (LOGIN_ERROR)[0m
-2026-10-11T15:01:41Z  LOGIN_ERROR  user=rec.lan  error=invalid_user_credentials  ip=172.21.0.1
+2026-10-11T15:06:11Z  LOGIN_ERROR  user=rec.lan  error=invalid_user_credentials  ip=172.21.0.1
 
 [1;42;30m PASS [0m password-only rejected=yes, password+TOTP accepted=yes, failures logged=1

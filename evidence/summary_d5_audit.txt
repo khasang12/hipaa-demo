@@ -7,19 +7,19 @@ HTTP 200
 [1m> rec.lan tries to read patient notes[0m
 HTTP 403
 
-[1m> admin.hoa: who accessed patient 00000000-0000-4000-8000-000000000001 since 2026-10-11T15:01:42Z?[0m
+[1m> admin.hoa: who accessed patient 00000000-0000-4000-8000-000000000001 since 2026-10-11T15:06:12Z?[0m
 AT                   ACTOR      ROLE          ACTION             RESULT   IP
-2026-10-11T15:01:42  dr.minh    doctor        read_patient       allowed  172.21.0.1
-2026-10-11T15:01:42  dr.minh    doctor        read_appointments  allowed  172.21.0.1
-2026-10-11T15:01:42  dr.minh    doctor        read_notes         allowed  172.21.0.1
-2026-10-11T15:01:42  rec.lan    receptionist  read_patient       allowed  172.21.0.1
-2026-10-11T15:01:42  rec.lan    receptionist  read_appointments  allowed  172.21.0.1
-2026-10-11T15:01:42  rec.lan    receptionist  read_notes         denied   172.21.0.1
-2026-10-11T15:01:42  dr.minh    doctor        read_notes         allowed  172.21.0.1
-2026-10-11T15:01:42  rec.lan    receptionist  read_notes         denied   172.21.0.1
-2026-10-11T15:01:42  dr.minh    doctor        read_notes         allowed  172.21.0.1
-2026-10-11T15:01:42  rec.lan    receptionist  read_notes         denied   172.21.0.1
-2026-10-11T15:01:43  admin.hoa  admin         read_audit         allowed  172.21.0.1
+2026-10-11T15:06:12  dr.minh    doctor        read_patient       allowed  172.21.0.1
+2026-10-11T15:06:12  dr.minh    doctor        read_appointments  allowed  172.21.0.1
+2026-10-11T15:06:12  dr.minh    doctor        read_notes         allowed  172.21.0.1
+2026-10-11T15:06:12  rec.lan    receptionist  read_patient       allowed  172.21.0.1
+2026-10-11T15:06:12  rec.lan    receptionist  read_appointments  allowed  172.21.0.1
+2026-10-11T15:06:12  rec.lan    receptionist  read_notes         denied   172.21.0.1
+2026-10-11T15:06:12  dr.minh    doctor        read_notes         allowed  172.21.0.1
+2026-10-11T15:06:12  rec.lan    receptionist  read_notes         denied   172.21.0.1
+2026-10-11T15:06:13  dr.minh    doctor        read_notes         allowed  172.21.0.1
+2026-10-11T15:06:13  rec.lan    receptionist  read_notes         denied   172.21.0.1
+2026-10-11T15:06:13  admin.hoa  admin         read_audit         allowed  172.21.0.1
 rows=11 denied=3
 
 [1m> Tamper attempt as the application role[0m

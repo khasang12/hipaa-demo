@@ -6,11 +6,11 @@
 {"detail":"invalid request body"}  HTTP 422
 
 [1m> docker compose logs api (last 4 lines)[0m
-2026-10-11 14:43:29,817 INFO GET /patients/00000000-0000-4000-8000-000000000001/notes 200
-2026-10-11 14:43:29,935 INFO GET /audit 200
-2026-10-11 14:43:30,063 ERROR invalid request body on /patients/00000000-0000-4000-8000-000000000001/notes: {'patient_name': 'Tran Thi Demo', 'dob': '1985-03-14', 'diagnosis': 'Type 2 diabetes mellitus (E11.9)'}
-2026-10-11 14:43:30,063 INFO POST /patients/00000000-0000-4000-8000-000000000001/notes 422
+2026-10-11 15:05:25,977 INFO GET /patients/00000000-0000-4000-8000-000000000001/notes 200
+2026-10-11 15:05:26,041 INFO GET /audit 200
+2026-10-11 15:05:26,157 ERROR invalid request body on /patients/00000000-0000-4000-8000-000000000001/notes: {'patient_name': 'Tran Thi Demo', 'dob': '1985-03-14', 'diagnosis': 'Type 2 diabetes mellitus (E11.9)'}
+2026-10-11 15:05:26,157 INFO POST /patients/00000000-0000-4000-8000-000000000001/notes 422
 
-[1m> grep -c 'Tran Thi Demo|1985-03-14' api logs = 2[0m
+[1m> grep -c 'Tran Thi Demo|1985-03-14' api logs = 1[0m
 
-[1;41;97m GAP [0m PHI matches in API logs: 2
+[1;41;97m GAP [0m PHI matches in API logs: 1

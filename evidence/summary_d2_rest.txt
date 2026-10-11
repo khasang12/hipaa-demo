@@ -5,10 +5,10 @@
 files containing the name: 0
 
 [1m> Stored value of patients.full_name[0m
-\x6b31b64500e372aefa2ca1cf2aa1b32b297e30c6996803639c7d2d9bec
+\x6b31d9b5029466ba1e57a0608c0cbed8194f0200e658332ec345107312
 
 [1m> pg_dump | age -r <recipient> > /backups/dump.sql.age[0m
--rw-r--r-- 1 root root 76418 Oct 11 15:01 /backups/dump.sql.age
+-rw-r--r-- 1 root root 76418 Oct 11 15:06 /backups/dump.sql.age
 
 [1m> Decrypt with the private key: dump is intact[0m
 tables in decrypted dump: 4

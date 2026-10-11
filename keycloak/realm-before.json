@@ -34,7 +34,8 @@
       "email": "dr.minh@mediconnect.test",
       "emailVerified": true,
       "realmRoles": [
-        "doctor"
+        "doctor",
+        "default-roles-mediconnect"
       ],
       "credentials": [
         {
@@ -52,7 +53,8 @@
       "email": "rec.lan@mediconnect.test",
       "emailVerified": true,
       "realmRoles": [
-        "receptionist"
+        "receptionist",
+        "default-roles-mediconnect"
       ],
       "credentials": [
         {
@@ -70,7 +72,8 @@
       "email": "admin.hoa@mediconnect.test",
       "emailVerified": true,
       "realmRoles": [
-        "admin"
+        "admin",
+        "default-roles-mediconnect"
       ],
       "credentials": [
         {
