@@ -5,7 +5,7 @@
 
 [1m> Doctor opens patient record and notes via https://localhost:8443[0m
 
-[1m> Capture (371 lines, saved to evidence/d1_capture_after.txt). Readable PHI:[0m
+[1m> Capture (377 lines, saved to evidence/d1_capture_after.txt). Readable PHI:[0m
 [2m(none - payload is TLS records only)[0m
 
 [1m> Plain HTTP on :8080 is redirected[0m
@@ -15,7 +15,7 @@ HTTP 301 -> https://localhost:8443/healthz
 handshake refused
 
 [1m> DB connection with sslmode=disable[0m
-psql: error: connection to server at "db" (172.21.0.2), port 5432 failed: FATAL:  no pg_hba.conf entry for host "172.21.0.2", user "app", database "mediconnect", no encryption
+psql: error: connection to server at "db" (172.21.0.3), port 5432 failed: FATAL:  no pg_hba.conf entry for host "172.21.0.3", user "app", database "mediconnect", no encryption
 
 [1m> grep -c 'Tran Thi Demo' capture = 0[0m
 

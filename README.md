@@ -4,6 +4,8 @@ This is a local, offline demo of seven HIPAA Security Rule controls on a synthet
 
 All data is synthetic (Faker, `synthetic=true`, MRNs `SYN-xxxx`, notes prefixed `SYNTHETIC:`).
 
+Using an AI coding agent? Point it at `AGENTS.md` (Claude Code loads it through `CLAUDE.md`). The original spec is `docs/technical-plan.md`, and the visual overview is `architecture.html`.
+
 ## Prerequisites
 
 - Docker Desktop (macOS, Apple Silicon) or Docker Engine with Compose v2 (Linux)
@@ -48,6 +50,23 @@ make summary
 ```
 
 `MODE` must match the running stack. The scripts stop with a hint if it does not.
+
+### Optional: D3 browser login (about 30 s per mode)
+
+After `make demo-d3`, show the same control in a browser:
+
+1. Open http://localhost:8081/realms/mediconnect/account in a private window.
+2. Sign in as `rec.lan` with `Summer2026!`.
+3. **Before mode:** the account page opens right away. The password alone was enough.
+4. **After mode:** Keycloak asks for a one-time code. Generate one and enter it:
+   ```bash
+   oathtool --totp "$(printf %s demo-otp-rec-lan-2026 | xxd -p)"
+   # no oathtool? use the demo helper (computes the code in the api container):
+   bash -c '. demo/lib.sh; totp rec.lan'
+   ```
+   A wrong code shows "Invalid authenticator code". A valid code opens the account page.
+
+Use a private window or sign out between modes. The browser keeps the Keycloak session cookie, so it could skip the login entirely.
 
 ## Demo, challenge and CFR mapping
 

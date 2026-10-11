@@ -6,10 +6,10 @@
 {"detail":"invalid request body"}  HTTP 422
 
 [1m> docker compose logs api (last 4 lines)[0m
-{"ts": "2026-10-11 14:42:26,572", "level": "INFO", "request_id": "77ce15d38f714263aba6ba6c70d0b23a", "path": "/patients/{id}/notes", "status": 200, "actor": "dr.minh", "patient_ref": "56abacec31b12c9d"}
-{"ts": "2026-10-11 14:42:26,761", "level": "INFO", "request_id": "2db0af6103b7432d80b1cef47c520747", "path": "/patients/{id}/notes", "status": 403, "actor": "rec.lan", "patient_ref": "56abacec31b12c9d"}
-{"ts": "2026-10-11 14:42:26,971", "level": "INFO", "request_id": "265ae4a242704d0aa789a3da1e454738", "path": "/audit", "status": 200, "actor": "admin.hoa"}
-{"ts": "2026-10-11 14:42:27,487", "level": "INFO", "request_id": "14850dfcf9f041b6bbc7bda18ac26fda", "path": "/patients/{id}/notes", "status": 422, "actor": "dr.minh", "patient_ref": "56abacec31b12c9d"}
+{"ts": "2026-10-11 15:01:42,708", "level": "INFO", "request_id": "111a37024e534deeb29bb477d957182a", "path": "/patients/{id}/notes", "status": 200, "actor": "dr.minh", "patient_ref": "56abacec31b12c9d"}
+{"ts": "2026-10-11 15:01:42,947", "level": "INFO", "request_id": "28f46b432790412cba45f38ce552e23e", "path": "/patients/{id}/notes", "status": 403, "actor": "rec.lan", "patient_ref": "56abacec31b12c9d"}
+{"ts": "2026-10-11 15:01:43,169", "level": "INFO", "request_id": "ce6db00d33d5426a8a3d2cfc3e9def6a", "path": "/audit", "status": 200, "actor": "admin.hoa"}
+{"ts": "2026-10-11 15:01:43,705", "level": "INFO", "request_id": "c09f7202ef8b4fa38b2a1414cef3b034", "path": "/patients/{id}/notes", "status": 422, "actor": "dr.minh", "patient_ref": "56abacec31b12c9d"}
 
 [1m> grep -c 'Tran Thi Demo|1985-03-14' api logs = 0[0m
 
