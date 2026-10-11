@@ -1,0 +1,84 @@
+{
+  "realm": "mediconnect",
+  "enabled": true,
+  "eventsEnabled": true,
+  "eventsExpiration": 604800,
+  "adminEventsEnabled": true,
+  "roles": {
+    "realm": [
+      {
+        "name": "doctor"
+      },
+      {
+        "name": "receptionist"
+      },
+      {
+        "name": "admin"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "mediconnect-api",
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": false
+    }
+  ],
+  "users": [
+    {
+      "username": "dr.minh",
+      "enabled": true,
+      "firstName": "Minh",
+      "lastName": "Nguyen",
+      "email": "dr.minh@mediconnect.test",
+      "emailVerified": true,
+      "realmRoles": [
+        "doctor"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Summer2026!",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "rec.lan",
+      "enabled": true,
+      "firstName": "Lan",
+      "lastName": "Tran",
+      "email": "rec.lan@mediconnect.test",
+      "emailVerified": true,
+      "realmRoles": [
+        "receptionist"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Summer2026!",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "admin.hoa",
+      "enabled": true,
+      "firstName": "Hoa",
+      "lastName": "Le",
+      "email": "admin.hoa@mediconnect.test",
+      "emailVerified": true,
+      "realmRoles": [
+        "admin"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Summer2026!",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}

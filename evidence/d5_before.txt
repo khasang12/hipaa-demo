@@ -1,0 +1,14 @@
+
+[1;41;97m BEFORE [0m  [1mD5 Audit log (C6, 45 CFR 164.312(b))[0m
+
+[1m> dr.minh reads patient notes[0m
+HTTP 200
+
+[1m> rec.lan tries to read patient notes[0m
+HTTP 200
+
+[1m> admin.hoa: who accessed patient 00000000-0000-4000-8000-000000000001 since 2026-10-11T14:43:29Z?[0m
+AT  ACTOR  ROLE  ACTION  RESULT  IP
+rows=0 denied=0
+
+[1;41;97m GAP [0m no audit trail: 'who viewed patient X?' cannot be answered (0 rows)

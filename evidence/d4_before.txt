@@ -1,0 +1,24 @@
+
+[1;41;97m BEFORE [0m  [1mD4 RBAC / minimum necessary (C5, 45 CFR 164.312(a)(1), 164.502(b))[0m
+
+[1m> dr.minh  GET /patients/{id}[0m
+{"id":"00000000-0000-4000-8000-000000000001","mrn":"SYN-0001","full_name":"Tran Thi Demo","dob":"1985-03-14","phone":"+84-10-433 2181","email":"bnguyen@example.org","address":"3 Phạm Dãy, JohnQuận, 832052","synthetic":true}
+
+[1m> dr.minh  GET /patients/{id}/appointments[0m
+"6 appointments"
+
+[1m> dr.minh  GET /patients/{id}/notes[0m
+{"diagnosis":"Hyperlipidemia (E78.5)","note":"SYNTHETIC: Đi này khiến để là các của bên."}
+
+[1m> rec.lan  GET /patients/{id}[0m
+{"id":"00000000-0000-4000-8000-000000000001","mrn":"SYN-0001","full_name":"Tran Thi Demo","dob":"1985-03-14","phone":"+84-10-433 2181","email":"bnguyen@example.org","address":"3 Phạm Dãy, JohnQuận, 832052","synthetic":true}
+
+[1m> rec.lan  GET /patients/{id}/appointments[0m
+"6 appointments"
+
+[1m> rec.lan  GET /patients/{id}/notes[0m
+{"diagnosis":"Hyperlipidemia (E78.5)","note":"SYNTHETIC: Đi này khiến để là các của bên."}
+
+[1m> notes status: doctor=200 receptionist=200[0m
+
+[1;41;97m GAP [0m receptionist /notes = 200

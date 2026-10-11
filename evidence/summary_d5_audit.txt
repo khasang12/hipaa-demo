@@ -1,0 +1,32 @@
+
+[1;42;30m AFTER [0m  [1mD5 Audit log (C6, 45 CFR 164.312(b))[0m
+
+[1m> dr.minh reads patient notes[0m
+HTTP 200
+
+[1m> rec.lan tries to read patient notes[0m
+HTTP 403
+
+[1m> admin.hoa: who accessed patient 00000000-0000-4000-8000-000000000001 since 2026-10-11T14:42:26Z?[0m
+AT                   ACTOR      ROLE          ACTION             RESULT   IP
+2026-10-11T14:42:26  dr.minh    doctor        read_patient       allowed  172.21.0.1
+2026-10-11T14:42:26  dr.minh    doctor        read_appointments  allowed  172.21.0.1
+2026-10-11T14:42:26  dr.minh    doctor        read_notes         allowed  172.21.0.1
+2026-10-11T14:42:26  rec.lan    receptionist  read_patient       allowed  172.21.0.1
+2026-10-11T14:42:26  rec.lan    receptionist  read_appointments  allowed  172.21.0.1
+2026-10-11T14:42:26  rec.lan    receptionist  read_notes         denied   172.21.0.1
+2026-10-11T14:42:26  dr.minh    doctor        read_notes         allowed  172.21.0.1
+2026-10-11T14:42:26  rec.lan    receptionist  read_notes         denied   172.21.0.1
+2026-10-11T14:42:26  dr.minh    doctor        read_notes         allowed  172.21.0.1
+2026-10-11T14:42:26  rec.lan    receptionist  read_notes         denied   172.21.0.1
+2026-10-11T14:42:26  admin.hoa  admin         read_audit         allowed  172.21.0.1
+rows=11 denied=3
+
+[1m> Tamper attempt as the application role[0m
+ERROR:  permission denied for table audit_log
+
+[1m> Tamper attempt as the DB superuser[0m
+ERROR:  audit_log is append-only (DELETE blocked)
+CONTEXT:  PL/pgSQL function audit_log_append_only() line 3 at RAISE
+
+[1;42;30m PASS [0m rows=11 (denied=3), tamper blocked: app=yes superuser=yes

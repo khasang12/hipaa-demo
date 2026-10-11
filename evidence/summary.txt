@@ -1,0 +1,11 @@
+| Criterion                  | Check                          | Result |
+|------------------------------------------------------------|--------||
+| ePHI encrypted in transit  | D1 grep = 0                    | PASS   |
+| ePHI encrypted at rest     | D2 grep = 0                    | PASS   |
+| MFA enforced               | D3 password-only rejected      | PASS   |
+| Minimum necessary          | D4 receptionist /notes = 403   | PASS   |
+| Access audited             | D5 rows >= 2, tamper blocked   | PASS   |
+| No PHI in logs             | D6 grep = 0                    | PASS   |
+| Restore works              | D7 row count equal             | PASS   |
+
+7/7 PASS (per-check output in evidence/summary_*.txt)

@@ -1,0 +1,15 @@
+
+[1;42;30m AFTER [0m  [1mD3 MFA (C4, 45 CFR 164.312(d), 164.312(a)(2)(i))[0m
+
+[1m> Attacker logs in as rec.lan with the leaked password only[0m
+{"error":"invalid_grant","error_description":"Invalid user credentials","access_token":null}
+
+[1m> Real user adds the TOTP code from the authenticator app[0m
+totp=037344
+{"error":null,"error_description":null,"access_token":"eyJhbGciOiJSUzI1NiIs..."}
+
+[1m> Keycloak login events (LOGIN_ERROR)[0m
+2026-10-11T14:42:25Z  LOGIN_ERROR  user=rec.lan  error=invalid_user_credentials  ip=172.21.0.1
+2026-10-11T14:42:06Z  LOGIN_ERROR  user=rec.lan  error=invalid_user_credentials  ip=172.21.0.1
+
+[1;42;30m PASS [0m password-only rejected=yes, password+TOTP accepted=yes, failures logged=2

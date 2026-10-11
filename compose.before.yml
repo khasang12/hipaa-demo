@@ -1,0 +1,22 @@
+services:
+  db:
+    environment:
+      PHI_TEXT: text
+      PHI_DATE: date
+    volumes:
+      - ./db/postgresql.before.conf:/etc/postgresql/postgresql.conf:ro
+      - ./db/pg_hba.before.conf:/etc/postgresql/pg_hba.conf:ro
+
+  api:
+    environment:
+      SECURITY_MODE: before
+      DATABASE_URL: postgresql://app:${APP_DB_PASSWORD}@db/mediconnect?sslmode=disable
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+
+  keycloak:
+    volumes:
+      - ./keycloak/realm-before.json:/opt/keycloak/data/import/realm.json:ro
+
+  nginx:
+    volumes:
+      - ./nginx/before.conf:/etc/nginx/conf.d/default.conf:ro

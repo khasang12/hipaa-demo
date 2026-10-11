@@ -1,0 +1,17 @@
+
+[1;42;30m AFTER [0m  [1mD7 Backup and point-in-time restore (C9, 45 CFR 164.308(a)(7)(ii)(A)-(B), (D))[0m
+
+[1m> Base backup (pg_basebackup -> /backups/base)[0m
+47M	/backups/base
+clinical_notes rows = 80, T0 = 2026-10-11 14:37:25.031215+00
+
+[1m> Incident: DELETE FROM clinical_notes[0m
+DELETE 80
+rows now = 0
+
+[1m> Restore base backup + replay WAL until T0[0m
+clinical_notes rows after restore = 80
+RTO measured: 3s
+RPO: data up to T0 (2026-10-11 14:37:25.031215+00) recovered
+
+[1;42;30m PASS [0m rows before delete=80, after restore=80

@@ -1,0 +1,20 @@
+
+[1;42;30m AFTER [0m  [1mD2 Encryption at rest (C2, 45 CFR 164.312(a)(2)(iv))[0m
+
+[1m> grep -r -a 'Tran Thi Demo' /var/lib/postgresql/data/base[0m
+files containing the name: 0
+
+[1m> Stored value of patients.full_name[0m
+\x6b3182efe3c5ebbf73b8540f57afe58d6da8ffeae6ac7342551c039b76
+
+[1m> pg_dump | age -r <recipient> > /backups/dump.sql.age[0m
+-rw-r--r-- 1 root root 76418 Oct 11 14:37 /backups/dump.sql.age
+
+[1m> Decrypt with the private key: dump is intact[0m
+tables in decrypted dump: 4
+grep -c 'Tran Thi Demo' backup = 0
+
+[1m> Authorized read through the API (admin)[0m
+full_name = Tran Thi Demo
+
+[1;42;30m PASS [0m plaintext matches: data files=0, backup=0; API returns 'Tran Thi Demo'

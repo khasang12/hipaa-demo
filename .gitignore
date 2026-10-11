@@ -1,0 +1,11 @@
+secrets/
+.env
+.mode
+__pycache__/
+*.key
+*.agekey
+*.agekey.pub
+*.pem
+*.crt
+*.srl
+*.tgz

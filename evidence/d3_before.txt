@@ -1,0 +1,7 @@
+
+[1;41;97m BEFORE [0m  [1mD3 MFA (C4, 45 CFR 164.312(d), 164.312(a)(2)(i))[0m
+
+[1m> Attacker logs in as rec.lan with the leaked password only[0m
+{"error":null,"error_description":null,"access_token":"eyJhbGciOiJSUzI1NiIs..."}
+
+[1;41;97m GAP [0m password-only login succeeded

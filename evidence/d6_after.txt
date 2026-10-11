@@ -1,0 +1,16 @@
+
+[1;42;30m AFTER [0m  [1mD6 PHI in logs (C7, 45 CFR 164.502(b), 164.308(a)(4))[0m
+
+[1m> Client posts a malformed note (missing 'note' field) that contains PHI[0m
+{"patient_name": "Tran Thi Demo", "dob": "1985-03-14", "diagnosis": "Type 2 diabetes mellitus (E11.9)"}
+{"detail":"invalid request body"}  HTTP 422
+
+[1m> docker compose logs api (last 4 lines)[0m
+{"ts": "2026-10-11 14:37:20,301", "level": "INFO", "request_id": "f3b0b590e498447fa8f7ef9d5a5323d3", "path": "/patients/{id}/notes", "status": 200, "actor": "dr.minh", "patient_ref": "56abacec31b12c9d"}
+{"ts": "2026-10-11 14:37:20,504", "level": "INFO", "request_id": "a0a88a4eb0d74f1a98d9f33b6c43def0", "path": "/patients/{id}/notes", "status": 403, "actor": "rec.lan", "patient_ref": "56abacec31b12c9d"}
+{"ts": "2026-10-11 14:37:20,720", "level": "INFO", "request_id": "330b082b92664e199fbe7b192c50fd6c", "path": "/audit", "status": 200, "actor": "admin.hoa"}
+{"ts": "2026-10-11 14:37:21,380", "level": "INFO", "request_id": "dd6e18a8e4f9462fb3f076742eb79592", "path": "/patients/{id}/notes", "status": 422, "actor": "dr.minh", "patient_ref": "56abacec31b12c9d"}
+
+[1m> grep -c 'Tran Thi Demo|1985-03-14' api logs = 0[0m
+
+[1;42;30m PASS [0m PHI matches in API logs: 0

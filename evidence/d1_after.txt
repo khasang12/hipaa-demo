@@ -1,0 +1,22 @@
+
+[1;42;30m AFTER [0m  [1mD1 Encryption in transit (C3, 45 CFR 164.312(e)(1), (e)(2)(ii))[0m
+
+[1m> tcpdump on the internal network (nginx->api :8000, api->db :5432)[0m
+
+[1m> Doctor opens patient record and notes via https://localhost:8443[0m
+
+[1m> Capture (421 lines, saved to evidence/d1_capture_after.txt). Readable PHI:[0m
+[2m(none - payload is TLS records only)[0m
+
+[1m> Plain HTTP on :8080 is redirected[0m
+HTTP 301 -> https://localhost:8443/healthz
+
+[1m> TLS 1.1 is refused by nginx[0m
+handshake refused
+
+[1m> DB connection with sslmode=disable[0m
+psql: error: connection to server at "db" (172.21.0.2), port 5432 failed: FATAL:  no pg_hba.conf entry for host "172.21.0.2", user "app", database "mediconnect", no encryption
+
+[1m> grep -c 'Tran Thi Demo' capture = 0[0m
+
+[1;42;30m PASS [0m PHI on the wire: 0 matches

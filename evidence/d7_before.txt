@@ -1,0 +1,8 @@
+
+[1;41;97m BEFORE [0m  [1mD7 Backup and point-in-time restore (C9, 45 CFR 164.308(a)(7)(ii)(A)-(B), (D))[0m
+
+[1m> Is WAL archived? Is there any backup?[0m
+archive_mode = off
+files in /backups/wal: 0
+
+[1;41;97m GAP [0m no WAL archive and no base backup: a 'DELETE FROM clinical_notes' would be permanent

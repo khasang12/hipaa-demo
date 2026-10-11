@@ -1,0 +1,422 @@
+<title>MediConnect HIPAA Demo Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Public+Sans:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: single reading column (~72ch) with full-width tables and diagram; report, not landing page. */
+:root {
+  --bg: #f6f8f9;
+  --surface: #ffffff;
+  --fg: #16212b;
+  --muted: #5a6875;
+  --line: #d5dde3;
+  --accent: #0d6b70;
+  --accent-soft: #e2f1f1;
+  --before: #b42318;
+  --before-soft: #fde8e6;
+  --after: #17734a;
+  --after-soft: #e3f4ea;
+  --code-bg: #eef2f4;
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f161c; --surface: #16202a; --fg: #e3e9ee; --muted: #94a3b0; --line: #2a3742;
+    --accent: #5cc4c6; --accent-soft: #143436; --before: #ff8a7a; --before-soft: #3a1c19;
+    --after: #6fd39d; --after-soft: #15301f; --code-bg: #1c2833; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f161c; --surface: #16202a; --fg: #e3e9ee; --muted: #94a3b0; --line: #2a3742;
+  --accent: #5cc4c6; --accent-soft: #143436; --before: #ff8a7a; --before-soft: #3a1c19;
+  --after: #6fd39d; --after-soft: #15301f; --code-bg: #1c2833; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 400 15px/1.6 var(--f-body); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-inline: 20px; padding-block: 40px 72px; display: grid; gap: 48px; }
+.prose { max-width: 72ch; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(28px, 4.2vw, 40px); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 22px; font-weight: 600; }
+h3 { font-size: 16px; font-weight: 600; }
+p { margin: 0; }
+section { display: grid; gap: 16px; min-width: 0; }
+.eyebrow { font: 600 12px/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); }
+code, .mono { font-family: var(--f-mono); font-size: 0.88em; }
+code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { margin: 0; background: var(--code-bg); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font: 13px/1.6 var(--f-mono); }
+a { color: var(--accent); }
+
+header { display: grid; gap: 14px; border-bottom: 1px solid var(--line); padding-bottom: 28px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 24px; font: 13px/1.4 var(--f-mono); color: var(--muted); }
+.meta b { color: var(--fg); font-weight: 600; }
+
+.pill { display: inline-block; font: 600 11px/1 var(--f-mono); letter-spacing: 0.06em; padding: 4px 7px; border-radius: 4px; white-space: nowrap; }
+.pill.pass { background: var(--after-soft); color: var(--after); }
+.pill.gap { background: var(--before-soft); color: var(--before); }
+.pill.no { background: var(--code-bg); color: var(--muted); }
+
+.scroll { overflow-x: auto; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; background: var(--surface); }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { font: 600 12px/1.3 var(--f-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+td { font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+.tbl { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+td.b { color: var(--before); }
+td.a { color: var(--after); }
+
+.diagram { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; overflow-x: auto; }
+.diagram svg { display: block; min-width: 760px; width: 100%; height: auto; }
+.n rect.box { fill: var(--surface); stroke: var(--fg); stroke-width: 1.4; }
+.n rect.box.alt { fill: var(--accent-soft); stroke: var(--accent); }
+.n rect.box.store { fill: var(--code-bg); stroke: var(--muted); stroke-dasharray: 0; }
+.n .t { font: 600 14px var(--f-display); fill: var(--fg); }
+.n .s { font: 12px var(--f-mono); fill: var(--muted); }
+.zone { fill: none; stroke: var(--muted); stroke-dasharray: 5 5; }
+.zone-l { font: 600 11px var(--f-mono); fill: var(--muted); letter-spacing: 0.06em; }
+.e { stroke: var(--fg); stroke-width: 1.5; fill: none; marker-end: url(#arr); }
+.e.dash { stroke-dasharray: 4 4; stroke: var(--muted); }
+.e.dot { stroke-dasharray: 1 4; stroke: var(--accent); stroke-linecap: round; marker-end: none; stroke-width: 2; }
+.el { font: 11.5px var(--f-mono); fill: var(--fg); paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
+.el .b { fill: var(--before); }
+.el .a { fill: var(--after); }
+#arr path { fill: var(--fg); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font: 12px var(--f-mono); color: var(--muted); padding: 4px 4px 0; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.legend .lb::before { background: var(--before); }
+.legend .la::before { background: var(--after); }
+
+.controls { display: grid; gap: 12px; }
+.ctl { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; min-width: 0; }
+.ctl-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.ctl-head .id { font: 700 15px var(--f-mono); color: var(--accent); }
+.ctl-head .cfr { font: 12px var(--f-mono); color: var(--muted); }
+.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ba > div { min-width: 0; padding: 10px 12px; border-radius: 6px; font-size: 14px; }
+.ba .bf { background: var(--before-soft); }
+.ba .af { background: var(--after-soft); }
+.ba strong { display: block; font: 600 11px var(--f-mono); letter-spacing: 0.06em; margin-bottom: 4px; }
+.ba .bf strong { color: var(--before); }
+.ba .af strong { color: var(--after); }
+.ctl .files { font: 12.5px var(--f-mono); color: var(--muted); overflow-wrap: anywhere; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.two > * { min-width: 0; }
+ul.plain { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+
+@media (max-width: 720px) {
+  .ba, .two { grid-template-columns: 1fr; }
+  .wrap { gap: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">CO5159 · Telehealth SaaS · HIPAA Security Rule</span>
+  <h1>MediConnect HIPAA Demo Architecture</h1>
+  <p class="prose muted">This is a local Docker Compose stack that demonstrates seven HIPAA safeguards on synthetic patient data. Each demo runs against the same codebase twice. <b>Before</b> mode reproduces the gaps from report section 2.2.1. <b>After</b> mode applies the controls from section 2.4.2.</p>
+  <div class="meta">
+    <span>Verified <b>2026-10-11</b></span>
+    <span>Host <b>macOS · Apple Silicon · Docker Desktop</b></span>
+    <span>After-mode summary <b>7/7 PASS</b></span>
+    <span>App code <b>772 lines</b></span>
+  </div>
+</header>
+
+<section id="verification">
+  <span class="eyebrow">Verification</span>
+  <h2>What was tested, and how</h2>
+  <p class="prose">Every result below comes from a real run on the host above. None is projected. The scripts exit 0 only when the control works, so <code>make summary</code> reports script exit codes and nobody has to read the output by eye.</p>
+  <div class="scroll tbl">
+    <table>
+      <thead><tr><th>Check</th><th>Runs</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>D1–D7 in before mode (gap reproduced)</td><td>3 full passes, incl. 2 back-to-back</td><td><span class="pill gap">7/7 GAP</span> each pass</td></tr>
+        <tr><td>D1–D7 in after mode (control works)</td><td>1 individual pass + 3 <code>make summary</code></td><td><span class="pill pass">7/7 PASS</span> each run</td></tr>
+        <tr><td>D7 PITR restore, repeated on new timelines</td><td>4</td><td>80 → 0 → 80 rows each time, RTO 3 s</td></tr>
+        <tr><td>Unit tests: RBAC, crypto round-trip and tamper, log masking</td><td>1</td><td><span class="pill pass">3/3 ok</span></td></tr>
+        <tr><td><code>make reset</code> / mode switch (down -v, up, seed)</td><td>5</td><td>≈27 s (target &lt; 60 s)</td></tr>
+        <tr><td><code>make backup</code> target</td><td>1</td><td>exit 0</td></tr>
+        <tr><td>MODE mismatch guard (<code>MODE=before</code> on after stack)</td><td>1</td><td>stops with "Run: make up-before"</td></tr>
+        <tr><td>After-mode auth: no token, <code>alg=none</code> forged admin JWT, garbage token</td><td>1 each</td><td>401, 401, 401</td></tr>
+        <tr><td>Secrets scan: private keys and generated passwords outside <code>secrets/</code>, <code>.env</code></td><td>1</td><td>0 matches</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Not tested yet</h3>
+  <ul class="plain prose">
+    <li>A fresh clone on a clean machine (the <code>make certs keys up-after seed</code> under 10 minutes criterion). Images were already cached here.</li>
+    <li>Linux hosts. Only macOS Docker Desktop was used.</li>
+    <li>Browser login to Keycloak. All logins went through the token endpoint (direct grant).</li>
+    <li>A TOTP code generated at the very end of a 30 s window. Keycloak accepts the previous window by default, so this should still pass.</li>
+  </ul>
+</section>
+
+<section id="topology">
+  <span class="eyebrow">Topology</span>
+  <h2>Services and traffic</h2>
+  <p class="prose">Six containers share one Compose network. Only nginx (8080, 8443) and Keycloak (8081) publish ports, and only on <code>127.0.0.1</code>. The sniffer joins the API's network namespace, so it can capture both internal hops on Docker Desktop and on Linux.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 900 470" role="img" aria-label="Architecture diagram: demo scripts call nginx, which proxies to the FastAPI api, which talks to PostgreSQL and validates tokens from Keycloak. A sniffer shares the api network namespace. Secrets are mounted into api, nginx and db; the database writes WAL and backups to volumes.">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+      </defs>
+
+      <rect class="zone" x="178" y="18" width="704" height="440" rx="10"/>
+      <text class="zone-l" x="192" y="38">DOCKER COMPOSE NETWORK · hipaa-demo_default</text>
+
+      <g class="n"><rect class="box alt" x="18" y="172" width="136" height="70" rx="8"/>
+        <text class="t" x="32" y="200">Demo scripts</text><text class="s" x="32" y="222">host · curl, jq</text></g>
+
+      <g class="n"><rect class="box" x="204" y="172" width="150" height="70" rx="8"/>
+        <text class="t" x="218" y="200">nginx 1.27</text><text class="s" x="218" y="222">:8080  :8443</text></g>
+
+      <g class="n"><rect class="box" x="414" y="172" width="170" height="70" rx="8"/>
+        <text class="t" x="428" y="200">api · FastAPI</text><text class="s" x="428" y="222">Python 3.12 · :8000</text></g>
+
+      <g class="n"><rect class="box" x="664" y="172" width="196" height="70" rx="8"/>
+        <text class="t" x="678" y="200">db · PostgreSQL 16</text><text class="s" x="678" y="222">:5432 · age installed</text></g>
+
+      <g class="n"><rect class="box" x="414" y="60" width="170" height="56" rx="8"/>
+        <text class="t" x="428" y="84">sniffer</text><text class="s" x="428" y="104">netshoot · tcpdump</text></g>
+
+      <g class="n"><rect class="box" x="414" y="314" width="170" height="70" rx="8"/>
+        <text class="t" x="428" y="342">keycloak 25</text><text class="s" x="428" y="364">realm mediconnect</text></g>
+
+      <g class="n"><rect class="box store" x="664" y="302" width="196" height="104" rx="8"/>
+        <text class="t" x="678" y="328">Volumes</text>
+        <text class="s" x="678" y="350">pgdata</text>
+        <text class="s" x="678" y="370">backups/wal  backups/base</text>
+        <text class="s" x="678" y="390">backups/dump.sql.age</text></g>
+
+      <g class="n"><rect class="box store" x="204" y="302" width="150" height="104" rx="8"/>
+        <text class="t" x="218" y="328">secrets/</text>
+        <text class="s" x="218" y="350">master.key  log.key</text>
+        <text class="s" x="218" y="370">ca / server certs</text>
+        <text class="s" x="218" y="390">backup.agekey</text></g>
+
+      <!-- edges -->
+      <path class="e" d="M154 207 H202"/>
+      <path class="e" d="M354 207 H412"/>
+      <path class="e" d="M584 207 H662"/>
+      <path class="e" d="M499 242 V312"/>
+      <path class="e dash" d="M499 116 V170"/>
+      <path class="e" d="M762 242 V300"/>
+      <path class="e" d="M86 242 V436 H499 V386"/>
+      <path class="e dot" d="M279 302 V244"/>
+      <path class="e dot" d="M354 318 L430 244"/>
+      <path class="e dot" d="M354 372 Q610 300 664 222"/>
+
+      <text class="el" x="164" y="160"><tspan class="b">HTTP</tspan> / <tspan class="a">HTTPS</tspan></text>
+      <text class="el" x="350" y="160"><tspan class="b">HTTP</tspan> / <tspan class="a">TLS</tspan></text>
+      <text class="el" x="586" y="160"><tspan class="b">plain</tspan> / <tspan class="a">verify-full</tspan></text>
+      <text class="el" x="508" y="282">JWKS (public keys)</text>
+      <text class="el" x="508" y="146">shared netns</text>
+      <text class="el" x="772" y="276">WAL archive</text>
+      <text class="el" x="96" y="428">token: password <tspan class="a">+ TOTP</tspan> · :8081</text>
+      <text class="el" x="214" y="276">Compose secrets</text>
+    </svg>
+    <div class="legend"><span class="lb">before mode</span><span class="la">after mode</span><span>dotted = mounted secret</span><span>dashed = packet capture</span></div>
+  </div>
+</section>
+
+<section id="mapping">
+  <span class="eyebrow">Cloud mapping</span>
+  <h2>AWS components and their local stand-ins</h2>
+  <div class="scroll tbl">
+    <table>
+      <thead><tr><th>AWS (report 2.1.3)</th><th>Local stand-in</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td>ALB + WAF terminating TLS</td><td>nginx reverse proxy, TLS 1.2/1.3, HSTS, 301 from :8080</td><td><code>nginx/after.conf</code></td></tr>
+        <tr><td>API on ECS</td><td>FastAPI on uvicorn. Serves TLS internally in after mode.</td><td><code>api/app/</code></td></tr>
+        <tr><td>RDS PostgreSQL</td><td>PostgreSQL 16 with <code>age</code> for backup encryption</td><td><code>db/</code></td></tr>
+        <tr><td>KMS</td><td>32-byte master key file, mounted as a Compose secret</td><td><code>api/app/crypto.py</code></td></tr>
+        <tr><td>IAM Identity Center + MFA</td><td>Keycloak 25 with TOTP required in the after realm</td><td><code>keycloak/realm-*.json</code></td></tr>
+        <tr><td>CloudTrail</td><td>Append-only <code>audit_log</code> table (grants + statement trigger)</td><td><code>db/init/02_audit.sql</code></td></tr>
+        <tr><td>RDS PITR / snapshots</td><td>WAL archiving + <code>pg_basebackup</code> on the backups volume</td><td><code>db/postgresql.after.conf</code></td></tr>
+        <tr><td>Network sniffing point</td><td>netshoot sharing the api network namespace</td><td><code>compose.yml</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="modes">
+  <span class="eyebrow">Mode switch</span>
+  <h2>One codebase, two configurations</h2>
+  <p class="prose"><code>make up-before</code> or <code>make up-after</code> layers <code>compose.before.yml</code> or <code>compose.after.yml</code> over <code>compose.yml</code>. Switching always starts from empty volumes, because the PHI column types differ (text vs <code>bytea</code>). The API reads <code>SECURITY_MODE</code> once, from <code>app/__init__.py</code>.</p>
+  <div class="scroll tbl">
+    <table>
+      <thead><tr><th>Setting</th><th>Before</th><th>After</th></tr></thead>
+      <tbody>
+        <tr><td>Edge</td><td class="b">nginx HTTP :8080</td><td class="a">HTTPS :8443, TLS ≥ 1.2, HSTS, :8080 → 301</td></tr>
+        <tr><td>nginx → api</td><td class="b">plain HTTP</td><td class="a">HTTPS, upstream cert verified against local CA</td></tr>
+        <tr><td>api → db</td><td class="b"><code>sslmode=disable</code>, <code>ssl=off</code></td><td class="a"><code>sslmode=verify-full</code>, <code>hostssl</code> only</td></tr>
+        <tr><td>PHI columns</td><td class="b">text / date</td><td class="a">bytea: <code>k1</code> ‖ 96-bit nonce ‖ AES-256-GCM ciphertext</td></tr>
+        <tr><td>Identity</td><td class="b">password only</td><td class="a">password + TOTP, login events stored</td></tr>
+        <tr><td>Token check</td><td class="b">header present (unverified decode)</td><td class="a">RS256 signature via JWKS, expiry</td></tr>
+        <tr><td>Authorization</td><td class="b">everyone sees everything</td><td class="a">role policy in <code>auth.POLICY</code>; receptionist gets demographics only</td></tr>
+        <tr><td>Audit</td><td class="b">no rows written</td><td class="a">one row per patient access, denials included</td></tr>
+        <tr><td>Logs</td><td class="b">free text, request bodies</td><td class="a">JSON allow-list, HMAC patient reference</td></tr>
+        <tr><td>Backups</td><td class="b"><code>archive_mode=off</code>, plaintext dump</td><td class="a">WAL archive, base backup, age-encrypted dump</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="controls">
+  <span class="eyebrow">Controls</span>
+  <h2>The seven demos, with measured output</h2>
+  <p class="prose">Run with <code>make demo-dN MODE=before|after</code>. Output is saved to <code>evidence/dN_&lt;mode&gt;.txt</code>. The demo patient is <code>Tran Thi Demo</code>, DOB 1985-03-14 (synthetic).</p>
+  <div class="controls">
+
+    <article class="ctl">
+      <div class="ctl-head"><span class="id">D1</span><h3>Encryption in transit</h3><span class="cfr">C3 · §164.312(e)(1), (e)(2)(ii)</span></div>
+      <div class="ba">
+        <div class="bf"><strong>BEFORE · GAP</strong>tcpdump shows <code>"full_name":"Tran Thi Demo"</code> and the diagnosis in clear text. 2 matches. <code>sslmode=disable</code> connects.</div>
+        <div class="af"><strong>AFTER · PASS</strong>0 matches in 421 captured lines. :8080 returns 301. TLS 1.1 is refused. Postgres: <code>no pg_hba.conf entry … no encryption</code>.</div>
+      </div>
+      <div class="files">demo/d1_transit.sh · nginx/after.conf · db/pg_hba.after.conf · compose.after.yml</div>
+    </article>
+
+    <article class="ctl">
+      <div class="ctl-head"><span class="id">D2</span><h3>Encryption at rest</h3><span class="cfr">C2 · §164.312(a)(2)(iv)</span></div>
+      <div class="ba">
+        <div class="bf"><strong>BEFORE · GAP</strong>After CHECKPOINT, the name is found in 1 data file and in the plaintext <code>pg_dump</code>.</div>
+        <div class="af"><strong>AFTER · PASS</strong>0 data files, 0 matches in <code>dump.sql.age</code>. Stored value <code>\x6b31…</code>. Decrypted dump has 4 tables. The API still returns the name.</div>
+      </div>
+      <div class="files">demo/d2_rest.sh · api/app/crypto.py · scripts/seed.py · db/Dockerfile</div>
+    </article>
+
+    <article class="ctl">
+      <div class="ctl-head"><span class="id">D3</span><h3>Multi-factor authentication</h3><span class="cfr">C4 · §164.312(d), §164.312(a)(2)(i)</span></div>
+      <div class="ba">
+        <div class="bf"><strong>BEFORE · GAP</strong>The leaked password for <code>rec.lan</code> alone returns an access token.</div>
+        <div class="af"><strong>AFTER · PASS</strong>Password only: <code>invalid_grant</code>. Password + TOTP: token issued. <code>LOGIN_ERROR</code> appears in Keycloak admin events.</div>
+      </div>
+      <div class="files">demo/d3_mfa.sh · keycloak/realm-before.json · keycloak/realm-after.json</div>
+    </article>
+
+    <article class="ctl">
+      <div class="ctl-head"><span class="id">D4</span><h3>RBAC and minimum necessary</h3><span class="cfr">C5 · §164.312(a)(1), §164.502(b)</span></div>
+      <div class="ba">
+        <div class="bf"><strong>BEFORE · GAP</strong>Receptionist gets the full record and <code>/notes</code> with diagnosis: HTTP 200.</div>
+        <div class="af"><strong>AFTER · PASS</strong>Receptionist sees <code>id, full_name, phone</code> and appointments. <code>/notes</code> returns 403. Doctor gets 200.</div>
+      </div>
+      <div class="files">demo/d4_rbac.sh · api/app/auth.py · api/app/main.py</div>
+    </article>
+
+    <article class="ctl">
+      <div class="ctl-head"><span class="id">D5</span><h3>Audit log</h3><span class="cfr">C6 · §164.312(b)</span></div>
+      <div class="ba">
+        <div class="bf"><strong>BEFORE · GAP</strong>0 rows. Nobody can say who viewed patient X.</div>
+        <div class="af"><strong>AFTER · PASS</strong>3 rows (1 denied) with actor, role, action, time and IP. App role UPDATE: <code>permission denied</code>. Superuser DELETE: <code>audit_log is append-only</code>.</div>
+      </div>
+      <div class="files">demo/d5_audit.sh · api/app/audit.py · db/init/02_audit.sql</div>
+    </article>
+
+    <article class="ctl">
+      <div class="ctl-head"><span class="id">D6</span><h3>PHI kept out of logs</h3><span class="cfr">C7 · §164.502(b), §164.308(a)(4)</span></div>
+      <div class="ba">
+        <div class="bf"><strong>BEFORE · GAP</strong>A malformed note body is logged in full, with name, DOB and diagnosis.</div>
+        <div class="af"><strong>AFTER · PASS</strong>JSON lines with only <code>request_id, path, status, actor, patient_ref</code>. 0 PHI matches. The path is templated as <code>/patients/{id}</code>.</div>
+      </div>
+      <div class="files">demo/d6_logs.sh · api/app/logging_filter.py · api/app/main.py</div>
+    </article>
+
+    <article class="ctl">
+      <div class="ctl-head"><span class="id">D7</span><h3>Backup and point-in-time restore</h3><span class="cfr">C9 · §164.308(a)(7)(ii)(A)–(B), (D)</span></div>
+      <div class="ba">
+        <div class="bf"><strong>BEFORE · GAP</strong><code>archive_mode = off</code>, 0 WAL files. A delete would be permanent. Nothing is deleted, so the run can be repeated.</div>
+        <div class="af"><strong>AFTER · PASS</strong>Base backup → T0 → <code>DELETE</code> 80 rows → restore + WAL replay to T0 → 80 rows. RTO measured 3 s. RPO: data up to T0.</div>
+      </div>
+      <div class="files">demo/d7_restore.sh · db/postgresql.after.conf · Makefile (backup)</div>
+    </article>
+  </div>
+</section>
+
+<section id="data">
+  <span class="eyebrow">Data and access</span>
+  <h2>Schema, roles and seeded identities</h2>
+  <div class="two">
+    <div>
+      <h3>Tables</h3>
+      <pre>patients(id, mrn, <b>full_name</b>, <b>dob</b>, <b>phone</b>,
+         email, address, synthetic)
+appointments(id, patient_id, starts_at,
+             clinician, reason)
+clinical_notes(id, patient_id, <b>diagnosis</b>,
+               <b>note</b>, created_at)
+audit_log(id, at, actor, actor_role, action,
+          patient_id, resource, result, source_ip)</pre>
+      <p class="muted" style="margin-top:10px">Bold columns are ciphertext in after mode. The app DB role has only SELECT and INSERT. <code>audit_log</code> has no FK to patients, so audit rows outlive the records they describe.</p>
+    </div>
+    <div>
+      <h3>After-mode policy</h3>
+      <div class="scroll tbl">
+        <table>
+          <thead><tr><th>Endpoint</th><th>doctor</th><th>recep.</th><th>admin</th></tr></thead>
+          <tbody>
+            <tr><td><code>GET /patients/{id}</code></td><td>full</td><td>name, phone</td><td>full</td></tr>
+            <tr><td><code>GET …/appointments</code></td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td><code>GET …/notes</code></td><td>✓</td><td class="b">403</td><td>✓</td></tr>
+            <tr><td><code>POST …/notes</code></td><td>✓</td><td class="b">403</td><td class="b">403</td></tr>
+            <tr><td><code>GET /audit</code></td><td class="b">403</td><td class="b">403</td><td>✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:10px">Seed: 50 patients, 120 appointments, 80 notes (Faker vi_VN, MRN <code>SYN-xxxx</code>, notes prefixed <code>SYNTHETIC:</code>). Users <code>dr.minh</code>, <code>rec.lan</code>, <code>admin.hoa</code>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="secrets">
+  <span class="eyebrow">Key handling</span>
+  <h2>Secrets</h2>
+  <div class="scroll tbl">
+    <table>
+      <thead><tr><th>Secret</th><th>Created by</th><th>Used by</th></tr></thead>
+      <tbody>
+        <tr><td>Local CA + server cert (SAN localhost, api, db, nginx)</td><td><code>scripts/gen-certs.sh</code></td><td>nginx, api (uvicorn TLS, DB CA), db</td></tr>
+        <tr><td>Field master key (AES-256)</td><td><code>scripts/gen-keys.sh</code></td><td>api, seed</td></tr>
+        <tr><td>Log HMAC key</td><td><code>scripts/gen-keys.sh</code></td><td>api log formatter</td></tr>
+        <tr><td>age keypair for backups</td><td><code>scripts/gen-keys.sh</code> (via db image)</td><td>db (pg_dump encrypt / decrypt)</td></tr>
+        <tr><td>Postgres, app role and Keycloak admin passwords</td><td><code>scripts/gen-keys.sh</code> → <code>.env</code></td><td>Compose interpolation</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose muted">The scripts never overwrite an existing key, because a new master key would make existing ciphertext unreadable. <code>secrets/</code> and <code>.env</code> are git-ignored. The staff password and TOTP seeds are committed on purpose, so the presenter can log in during the demo.</p>
+</section>
+
+<section id="limits">
+  <span class="eyebrow">Limitations</span>
+  <h2>Known gaps to state in the report</h2>
+  <ul class="plain prose">
+    <li>Column encryption in the API stands in for RDS + KMS storage encryption. It is stricter for PHI fields but not the same control. The master key encrypts fields directly, with no per-record data key.</li>
+    <li>The API checks the token signature and expiry but not <code>iss</code> or <code>aud</code>.</li>
+    <li><code>otpPolicyCodeReusable=true</code> lets several demo steps use one TOTP window. Production should keep it off.</li>
+    <li>Keycloak stands in for the cloud identity provider. Administrative safeguards (policies, training, BAAs) are out of scope.</li>
+    <li>Single host, no high availability. One TLS certificate is used for every hop. The API container runs as root.</li>
+    <li>D7 restores in place by replacing the DB volume. It uses PITR, not the dump fallback.</li>
+  </ul>
+</section>
+
+<section id="run">
+  <span class="eyebrow">Runbook</span>
+  <h2>Commands</h2>
+<pre>make certs keys            # once per machine
+make up-before             # wipe, start, seed (~27 s)
+make demo-d1 MODE=before   # ... d7
+make up-after
+make demo-d1 MODE=after    # ... d7
+make summary               # 7-row PASS/FAIL table -> evidence/summary.txt
+make test                  # unit tests in the api container
+make reset                 # clean seeded state in the current mode</pre>
+</section>
+
+</div>
